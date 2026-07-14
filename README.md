@@ -1,5 +1,7 @@
 # 🧹 DatosClaros IA
 
+**Demo en vivo:** https://agc-datosclaros.pages.dev
+
 **Convierte texto desordenado en una tabla ordenada, lista para tu hoja de calculo.**
 
 Pegas datos sueltos (correos de contactos, pedidos, curriculums, facturas...) y la
@@ -39,8 +41,9 @@ Abre `index.html` con doble clic. No necesita internet ni instalacion.
   Pages Function `POST /api/extract` que extrae los campos del esquema desde texto libre.
   Toggle **🤖 Usar IA** en la interfaz, indicador de carga y **respaldo automatico** al
   motor local si la IA falla. Probado en local con `wrangler pages dev` (ver `SELFTEST.md`).
-- **Paso 3 (proximo):** **base de datos D1** para guardar el historial y desplegar en
-  Cloudflare Pages con demo en vivo.
+- **Paso 3 — LISTO:** **base de datos D1** (`agc-datosclaros-db`, tabla `extractions`):
+  cada extraccion con IA se guarda para historial/auditoria. **Desplegado** en Cloudflare
+  Pages: **https://agc-datosclaros.pages.dev** (verificado HTTP 200 y guardado en D1).
 
 ## 🔧 Probar el motor IA en local
 
