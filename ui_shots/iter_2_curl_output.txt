@@ -1,0 +1,14 @@
+=== Prueba del endpoint /api/extract (motor IA en la nube) ===
+Fecha de prueba: iteracion 2 (paso 2 de 3)
+Modelo: @cf/meta/llama-3.3-70b-instruct-fp8-fast (sustituto vigente de llama-3-8b-instruct, deprecado 2026-05-30)
+
+--- Caso 1: esquema simple (nombre, email) ---
+Body: {"schema":[{"name":"nombre","type":"texto"},{"name":"email","type":"email"}],"text":"Juan Perez, juan@example.com"}
+Respuesta:
+{"success":true,"items":[{"nombre":"Juan Perez","email":"juan@example.com"}],"modelo":"@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+
+--- Caso 2: plantilla Contactos, 3 registros ---
+{"success":true,"items":[{"nombre":"Juan Perez","email":"juan.perez@gmail.com","telefono":"+52 55 1234 5678","empresa":"Acme S.A."},{"nombre":"Maria Lopez","email":"maria.lopez@empresa.mx","telefono":"55 8765 4321","empresa":"Tecno Soluciones"},{"nombre":"Carlos Ruiz","email":"carlos@ruiz.dev","telefono":"+52 33 2222 1111","empresa":"Innova Digital"}],"modelo":"@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
+
+--- Caso 3: manejo de error (esquema vacio) ---
+{"success":false,"error":"Falta el esquema de campos"}

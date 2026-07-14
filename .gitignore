@@ -1,0 +1,14 @@
+# Dependencias y perfiles locales (nunca se suben)
+node_modules/
+_edge_profile/
+
+# Secretos y entorno
+.env
+.env.local
+.dev.vars
+.wrangler/
+
+# Sistema
+Thumbs.db
+.DS_Store
+*.log

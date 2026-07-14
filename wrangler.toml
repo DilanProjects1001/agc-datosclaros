@@ -1,0 +1,13 @@
+name = "agc-datosclaros"
+compatibility_date = "2026-07-01"
+pages_build_output_dir = "."
+
+# Binding de Workers AI: en produccion la Function usa env.AI (sin exponer token).
+[ai]
+binding = "AI"
+
+# Base de datos D1: habilita env.DB para guardar el historial de extracciones.
+[[d1_databases]]
+binding = "DB"
+database_name = "agc-datosclaros-db"
+database_id = "4ef981c0-64c0-4bc0-9a6d-3b6da920ef18"

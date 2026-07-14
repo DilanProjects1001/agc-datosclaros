@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DatosClaros IA — Convierte texto desordenado en una tabla ordenada</title>
+  <meta name="description" content="Herramienta que extrae datos de texto desordenado (correos, pedidos, curriculums) y los convierte en una tabla lista para exportar a CSV. Funciona en el navegador, sin instalar nada." />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🧹</div>
+      <div>
+        <h1>DatosClaros <span class="ia">IA</span></h1>
+        <p class="tagline">Convierte <strong>texto desordenado</strong> en una tabla ordenada, lista para tu hoja de calculo</p>
+      </div>
+    </div>
+    <div class="modo">
+      <span class="modo-label">Motor de extraccion:</span>
+      <div class="switch" role="group" aria-label="Selector de motor">
+        <button id="modoLocal" class="switch-btn activo" type="button">Local (reglas)</button>
+        <button id="modoIA" class="switch-btn" type="button" title="Extrae con IA (Cloudflare Workers AI)">🤖 Usar IA</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Columna izquierda: esquema + texto -->
+    <section class="col-izq">
+      <div class="panel" aria-labelledby="esq-title">
+        <h2 id="esq-title">1. Define los campos a extraer</h2>
+        <p class="ayuda">Elige una plantilla o crea tus propios campos.</p>
+
+        <div class="plantillas" id="plantillas">
+          <span class="plantillas-lbl">Plantillas:</span>
+          <button class="chip" type="button" data-p="contactos">Contactos</button>
+          <button class="chip" type="button" data-p="pedidos">Pedidos</button>
+          <button class="chip" type="button" data-p="curriculums">Curriculums</button>
+          <button class="chip" type="button" data-p="facturas">Facturas</button>
+        </div>
+
+        <ul id="listaCampos" class="lista-campos" aria-live="polite"></ul>
+
+        <form id="formCampo" class="form-campo">
+          <input id="campoNombre" type="text" placeholder="Nombre del campo (ej. empresa)" maxlength="40" required />
+          <select id="campoTipo" aria-label="Tipo de campo">
+            <option value="texto">Texto</option>
+            <option value="numero">Numero</option>
+            <option value="fecha">Fecha</option>
+            <option value="email">Email</option>
+            <option value="telefono">Telefono</option>
+          </select>
+          <label class="check"><input id="campoOblig" type="checkbox" /> Obligatorio</label>
+          <button type="submit" class="btn secundario">＋ Agregar campo</button>
+        </form>
+      </div>
+
+      <div class="panel" aria-labelledby="txt-title">
+        <h2 id="txt-title">2. Pega el texto desordenado</h2>
+        <p class="ayuda">Un registro por linea. Puedes separar los datos con comas.</p>
+        <textarea id="inputTexto" rows="7" placeholder="Ej.
+Juan Perez, juan.perez@gmail.com, +52 55 1234 5678, Acme S.A."></textarea>
+        <div class="acciones">
+          <button id="btnExtraer" class="btn primario" type="button">🔍 Extraer (Local)</button>
+          <button id="btnEjemplo" class="btn secundario" type="button">Cargar texto de ejemplo</button>
+        </div>
+        <div id="aviso" class="aviso-inline" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Columna derecha: resultados -->
+    <section class="panel col-der" aria-labelledby="res-title">
+      <div class="res-head">
+        <h2 id="res-title">3. Resultados</h2>
+        <div class="res-acciones">
+          <button id="btnAgregarFila" class="btn mini" type="button">＋ Fila</button>
+          <button id="btnCSV" class="btn mini" type="button">⬇ Exportar CSV</button>
+          <button id="btnJSON" class="btn mini" type="button">⧉ Copiar JSON</button>
+        </div>
+      </div>
+      <p class="ayuda">Puedes corregir cualquier celda a mano antes de exportar.</p>
+      <div id="cargando" class="cargando-box oculto"><span class="spinner"></span> Consultando la IA en la nube...</div>
+      <div class="tabla-scroll">
+        <table id="tabla" class="tabla-datos">
+          <thead id="tablaHead"></thead>
+          <tbody id="tablaBody"></tbody>
+        </table>
+      </div>
+      <p id="tablaVacia" class="vacio-msg">Aun no hay datos. Define los campos, pega texto y pulsa "Extraer".</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span>Proyecto de portafolio full-stack con IA · Extraccion de datos estructurados desde texto libre</span>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

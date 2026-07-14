@@ -1,0 +1,6 @@
+_edge_profile
+node_modules
+.wrangler
+ui_shots
+.git
+.dev.vars
